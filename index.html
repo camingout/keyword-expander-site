@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keyword Expander is a local tool that helps users discover keyword ideas using the Google Ads API.">
+  <title>Keyword Expander</title>
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#5c667a;--line:#e5e9f0;--blue:#2457d6;--bg:#f7f9fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    main{max-width:900px;margin:0 auto;padding:72px 24px}header{margin-bottom:54px}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+    h1{font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 20px}
+    h2{font-size:24px;letter-spacing:-.02em;margin:0 0 12px}.lead{font-size:20px;color:var(--muted);max-width:720px}
+    section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;margin:20px 0}
+    a{color:var(--blue)}.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}.links a{font-weight:650}
+    footer{color:var(--muted);font-size:14px;margin-top:40px}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Keyword research utility</div>
+    <h1>Keyword Expander</h1>
+    <p class="lead">A local tool for discovering and expanding keyword ideas with the Google Ads API.</p>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <p>Keyword Expander helps its user submit seed phrases to the Google Ads Keyword Planning service and review the keyword ideas returned by the Google Ads API. It is designed to support keyword research workflows by processing phrases in batches.</p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p>The current version runs locally on the user's computer. The user configures their own Google Ads API access and authorizes the application with their Google Account. Keyword requests are sent to Google Ads through the official Google Ads API, and the returned suggestions are displayed in the local application.</p>
+    <p>Keyword Expander is an independent utility and is not affiliated with or endorsed by Google.</p>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <p>The current local version does not provide a hosted account or central service. OAuth credentials and application configuration are kept in the user's local environment. See the <a href="/privacy.html">Privacy Policy</a> for details about data handling and user controls.</p>
+  </section>
+
+  <div class="links">
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="mailto:yura.olya@gmail.com">Contact</a>
+  </div>
+  <footer>© 2026 Keyword Expander. Independent software project.</footer>
+</main>
+</body>
+</html>
