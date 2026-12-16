@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the Keyword Expander interactive demo with sample keyword data. No Google Ads connection required.">
+  <title>Interactive Demo — Keyword Expander</title>
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#657087;--line:#e4e9f1;--blue:#315fda;--blue-dark:#244bb3;--pale:#f3f6ff;--bg:#f6f8fc;--green:#16845b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{max-width:1120px;margin:auto;padding:30px 22px 64px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}
+    .brand{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}.brand span{color:var(--blue)}
+    .nav{display:flex;gap:20px;align-items:center;font-size:14px;font-weight:650}
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+    h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.045em;margin:10px 0 12px}
+    .intro{max-width:720px;color:var(--muted);font-size:17px;margin:0 0 24px}
+    .notice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#fff8e8;border:1px solid #f2dfae;border-radius:12px;color:#76551a;margin:24px 0 28px;font-size:14px}
+    .dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#d99b20;margin-top:6px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(25,42,75,.045);margin:18px 0}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    h2{font-size:19px;letter-spacing:-.02em;margin:0}.muted{color:var(--muted)}
+    .sample-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#52617a;background:#f0f3f8;border-radius:99px;padding:5px 9px;white-space:nowrap}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+    textarea{display:block;width:100%;min-height:112px;resize:vertical;border:1px solid #d9dfeb;border-radius:11px;padding:13px 14px;font:14px/1.6 inherit;color:var(--ink);background:#fff;outline:none}
+    textarea:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,95,218,.1)}
+    .controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:16px}
+    .field{min-width:130px}.field select{width:100%;padding:10px 12px;border:1px solid #d9dfeb;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+    button{border:0;border-radius:10px;padding:11px 18px;background:var(--blue);color:white;font:700 14px inherit;cursor:pointer;min-height:42px}
+    button:hover{background:var(--blue-dark)}button.secondary{background:#eef2fb;color:#294b9b}button.secondary:hover{background:#e2e9fb}
+    .hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+    .stat{padding:16px;background:#fff;border:1px solid var(--line);border-radius:13px}.stat strong{display:block;font-size:24px;letter-spacing:-.04em}.stat span{font-size:12px;color:var(--muted)}
+    .toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
+    .search{width:min(100%,280px);padding:10px 12px;border:1px solid #d9dfeb;border-radius:10px;font:14px inherit}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+    table{border-collapse:collapse;width:100%;min-width:680px;font-size:13px}
+    th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #edf0f5;white-space:nowrap}
+    th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#69758a;background:#f8f9fc}
+    tr:last-child td{border-bottom:0}td:first-child{font-weight:650}
+    .competition{display:inline-block;border-radius:99px;padding:3px 8px;background:#eaf6f0;color:#17734e;font-size:11px;font-weight:700}
+    .competition.medium{background:#fff4df;color:#946415}.competition.high{background:#ffeded;color:#b34444}
+    .foot{margin-top:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .empty{padding:24px;text-align:center;color:var(--muted);display:none}
+    @media(max-width:680px){.wrap{padding:20px 15px 42px}.top{align-items:flex-start;margin-bottom:32px}.nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.panel{padding:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.controls>*{flex:1 1 100%}.controls button{width:100%}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Main navigation">
+    <a class="brand" href="/">Keyword <span>Expander</span></a>
+    <div class="nav"><a href="/">Home</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+  </nav>
+
+  <header>
+    <div class="eyebrow">Product preview</div>
+    <h1>Explore the demo</h1>
+    <p class="intro">See how Keyword Expander organizes keyword ideas, search volumes and competition metrics. Try the interface using sample data — no account or service connection needed.</p>
+  </header>
+
+  <div class="notice"><span class="dot"></span><div><strong>Demo mode — sample data only.</strong> This page does not connect to Google, the Google Ads API, or any external service. The example metrics and keyword ideas are illustrative and are not live search data.</div></div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>1. Seed keywords</h2><span class="sample-tag">Example input</span></div>
+    <label for="seeds">Enter one keyword or phrase per line</label>
+    <textarea id="seeds" spellcheck="false">motorcycle school
+motorcycle lessons
+learn to ride a motorcycle</textarea>
+    <div class="controls">
+      <div class="field"><label for="batch">Batch size</label><select id="batch"><option>10</option><option selected>20</option><option>50</option></select></div>
+      <div class="field"><label for="depth">Expansion depth</label><select id="depth"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <button id="run" type="button">Show sample results</button>
+      <button id="reset" class="secondary" type="button">Reset example</button>
+    </div>
+    <p class="hint">Controls are for preview purposes. Changing the settings does not send requests or generate live keyword data.</p>
+  </section>
+
+  <section class="panel" id="results">
+    <div class="panel-head"><h2>2. Keyword ideas</h2><span class="sample-tag">Illustrative results</span></div>
+    <div class="stats">
+      <div class="stat"><strong id="count">8</strong><span>Keyword ideas</span></div>
+      <div class="stat"><strong>—</strong><span>Seed phrases processed</span></div>
+      <div class="stat"><strong>—</strong><span>API operations used</span></div>
+      <div class="stat"><strong>0</strong><span>External requests</span></div>
+    </div>
+    <div class="toolbar">
+      <span class="muted" style="font-size:13px">Example keyword metrics</span>
+      <input class="search" id="filter" type="search" placeholder="Filter keywords…" aria-label="Filter keywords">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Keyword idea</th><th>Avg. monthly searches</th><th>Competition</th><th>Competition index</th><th>Top of page bid (low)</th></tr></thead>
+        <tbody id="rows">
+          <tr><td>motorcycle riding lessons</td><td>1,000</td><td><span class="competition medium">Medium</span></td><td>48</td><td>$0.42</td></tr>
+          <tr><td>motorcycle training course</td><td>720</td><td><span class="competition">Low</span></td><td>26</td><td>$0.35</td></tr>
+          <tr><td>beginner motorcycle lessons</td><td>590</td><td><span class="competition medium">Medium</span></td><td>51</td><td>$0.51</td></tr>
+          <tr><td>learn motorcycle riding</td><td>480</td><td><span class="competition high">High</span></td><td>77</td><td>$0.68</td></tr>
+          <tr><td>motorcycle safety course</td><td>390</td><td><span class="competition">Low</span></td><td>19</td><td>$0.29</td></tr>
+          <tr><td>motorcycle lessons near me</td><td>320</td><td><span class="competition high">High</span></td><td>82</td><td>$0.74</td></tr>
+          <tr><td>motorcycle classes for beginners</td><td>260</td><td><span class="competition medium">Medium</span></td><td>44</td><td>$0.46</td></tr>
+          <tr><td>motorcycle license training</td><td>210</td><td><span class="competition medium">Medium</span></td><td>57</td><td>$0.59</td></tr>
+        </tbody>
+      </table>
+      <div class="empty" id="empty">No matching sample keywords.</div>
+    </div>
+    <p class="hint">All values above are fictional examples created to demonstrate the layout. They should not be used for campaign planning.</p>
+  </section>
+
+  <footer class="foot"><span>© 2026 Keyword Expander · Independent software project</span><a href="/">Back to homepage</a></footer>
+</div>
+<script>
+  const originalRows = document.getElementById('rows').innerHTML;
+  const rows = document.getElementById('rows');
+  const filter = document.getElementById('filter');
+  const empty = document.getElementById('empty');
+  function applyFilter(){
+    const q = filter.value.trim().toLowerCase();
+    let shown = 0;
+    [...rows.querySelectorAll('tr')].forEach(row=>{
+      const match = row.cells[0].textContent.toLowerCase().includes(q);
+      row.hidden = !match;
+      if(match) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  filter.addEventListener('input', applyFilter);
+  document.getElementById('run').addEventListener('click',()=>{
+    rows.innerHTML = originalRows;
+    filter.value = '';
+    applyFilter();
+    document.getElementById('count').textContent = rows.querySelectorAll('tr').length;
+    document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('reset').addEventListener('click',()=>{
+    document.getElementById('seeds').value = 'motorcycle school\nmotorcycle lessons\nlearn to ride a motorcycle';
+    document.getElementById('batch').value = '20';
+    document.getElementById('depth').value = '2';
+    rows.innerHTML = originalRows;
+    filter.value = '';
+    document.getElementById('count').textContent = '8';
+    applyFilter();
+  });
+</script>
+</body>
+</html>
