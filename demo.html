@@ -43,6 +43,12 @@
     .competition.medium{background:#fff4df;color:#946415}.competition.high{background:#ffeded;color:#b34444}
     .foot{margin-top:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     .empty{padding:24px;text-align:center;color:var(--muted);display:none}
+    .season-chart{border:1px solid var(--line);border-radius:13px;padding:18px 18px 12px;background:linear-gradient(180deg,#fbfcff,#fff)}
+    .chart-meta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:0 0 10px}
+    .legend-dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:#4774e8;margin-right:6px}
+    .chart-scroll{overflow-x:auto}.season-chart svg{display:block;width:100%;min-width:560px;height:auto}
+    .chart-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+
     @media(max-width:680px){.wrap{padding:20px 15px 42px}.top{align-items:flex-start;margin-bottom:32px}.nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}.panel{padding:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.controls>*{flex:1 1 100%}.controls button{width:100%}}
   </style>
 </head>
@@ -84,6 +90,23 @@ learn to ride a motorcycle</textarea>
       <div class="stat"><strong>—</strong><span>API operations used</span></div>
       <div class="stat"><strong>0</strong><span>External requests</span></div>
     </div>
+
+    <div class="panel-head" style="margin-top:28px"><h2>Average cluster seasonality</h2><span class="sample-tag">Sample trend</span></div>
+    <div class="season-chart">
+      <div class="chart-meta"><span><i class="legend-dot"></i>Relative monthly search interest</span><span>Peak month = 100</span></div>
+      <div class="chart-scroll">
+        <svg viewBox="0 0 800 250" role="img" aria-label="Illustrative monthly seasonality chart: interest rises from winter, peaks in July, then declines toward December">
+          <g stroke="#e9edf4" stroke-width="1"><line x1="48" y1="36" x2="770" y2="36"/><line x1="48" y1="86" x2="770" y2="86"/><line x1="48" y1="136" x2="770" y2="136"/><line x1="48" y1="186" x2="770" y2="186"/></g>
+          <g fill="#8792a5" font-size="11" text-anchor="end"><text x="38" y="40">100</text><text x="38" y="90">75</text><text x="38" y="140">50</text><text x="38" y="190">25</text></g>
+          <g fill="#dfe7fb"><rect x="62" y="116" width="34" height="70" rx="5"/><rect x="122" y="110" width="34" height="76" rx="5"/><rect x="182" y="96" width="34" height="90" rx="5"/><rect x="242" y="70" width="34" height="116" rx="5"/><rect x="302" y="42" width="34" height="144" rx="5"/><rect x="362" y="30" width="34" height="156" rx="5"/><rect x="422" y="22" width="34" height="164" rx="5"/><rect x="482" y="34" width="34" height="152" rx="5"/><rect x="542" y="62" width="34" height="124" rx="5"/><rect x="602" y="86" width="34" height="100" rx="5"/><rect x="662" y="104" width="34" height="82" rx="5"/><rect x="722" y="114" width="34" height="72" rx="5"/></g>
+          <polyline points="79,116 139,110 199,96 259,70 319,42 379,30 439,22 499,34 559,62 619,86 679,104 739,114" fill="none" stroke="#315fda" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#315fda" stroke="#fff" stroke-width="2"><circle cx="79" cy="116" r="4"/><circle cx="139" cy="110" r="4"/><circle cx="199" cy="96" r="4"/><circle cx="259" cy="70" r="4"/><circle cx="319" cy="42" r="4"/><circle cx="379" cy="30" r="4"/><circle cx="439" cy="22" r="4"/><circle cx="499" cy="34" r="4"/><circle cx="559" cy="62" r="4"/><circle cx="619" cy="86" r="4"/><circle cx="679" cy="104" r="4"/><circle cx="739" cy="114" r="4"/></g>
+          <g fill="#68758b" font-size="11" text-anchor="middle"><text x="79" y="210">Jan</text><text x="139" y="210">Feb</text><text x="199" y="210">Mar</text><text x="259" y="210">Apr</text><text x="319" y="210">May</text><text x="379" y="210">Jun</text><text x="439" y="210">Jul</text><text x="499" y="210">Aug</text><text x="559" y="210">Sep</text><text x="619" y="210">Oct</text><text x="679" y="210">Nov</text><text x="739" y="210">Dec</text></g>
+        </svg>
+      </div>
+      <p class="chart-note">Illustrative index, not live Google Ads data. Values are normalized to the cluster's peak month (100); they show relative seasonality, not exact search volume.</p>
+    </div>
+
     <div class="toolbar">
       <span class="muted" style="font-size:13px">Example keyword metrics</span>
       <input class="search" id="filter" type="search" placeholder="Filter keywords…" aria-label="Filter keywords">
